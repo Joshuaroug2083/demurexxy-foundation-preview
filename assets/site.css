@@ -1,15 +1,33 @@
 @font-face {
-    font-family: Bricolage;
-    src: url("fonts/bricolage-grotesque.woff2") format("woff2");
-    font-weight: 400 800;
+    font-family: "Hedvig Letters Serif";
+    src: url("fonts/hedvig-letters-serif-ext.woff2") format("woff2");
+    font-weight: 400;
     font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-    font-family: "DM Sans";
-    src: url("fonts/dm-sans.woff2") format("woff2");
-    font-weight: 400 700;
+    font-family: "Hedvig Letters Serif";
+    src: url("fonts/hedvig-letters-serif.woff2") format("woff2");
+    font-weight: 400;
     font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Source Sans 3";
+    src: url("fonts/source-sans-3-ext.woff2") format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Source Sans 3";
+    src: url("fonts/source-sans-3.woff2") format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
@@ -25,7 +43,8 @@
     --action-hover: #8e2901;
     --section-wash: #f3ecdf;
     --focus: #7a1863;
-    --display: Bricolage, "DM Sans", sans-serif;
+    --display: "Hedvig Letters Serif", Georgia, serif;
+    --text: "Source Sans 3", system-ui, sans-serif;
     --radius: 6px;
     --gutter: clamp(20px, 4.3vw, 64px);
     --spring-menu-width: 320 26;
@@ -43,7 +62,7 @@ body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font: 400 1rem/1.6 "DM Sans", system-ui, sans-serif;
+    font: 400 1.0625rem/1.55 var(--text);
 }
 
 ::selection { background: #f8bdcb; color: var(--ink); }
@@ -87,11 +106,11 @@ button { font: inherit; }
     background: #e84703;
 }
 .brand-mark img { width: 57px; height: 57px; max-width: none; }
-.brand-name { font: 780 1.24rem/.97 var(--display); letter-spacing: -.033em; }
+.brand-name { font: 760 1.25rem/.98 var(--text); letter-spacing: -.027em; }
 .brand-name > span {
     display: block;
     margin-top: 6px;
-    font: 700 .59rem/1 "DM Sans", sans-serif;
+    font: 700 .66rem/1 var(--text);
     text-transform: uppercase;
     letter-spacing: .18em;
 }
@@ -199,13 +218,13 @@ h1, h2, h3 {
     margin: 0;
     font-family: var(--display);
     line-height: 1.04;
-    letter-spacing: -.037em;
+    letter-spacing: -.032em;
     text-wrap: balance;
     overflow-wrap: break-word;
 }
-h1 { font-size: clamp(2.65rem, 4.9vw, 4.65rem); font-weight: 750; }
-h2 { font-size: clamp(2.1rem, 4vw, 3.85rem); font-weight: 760; }
-h3 { font-size: clamp(1.45rem, 2vw, 1.9rem); font-weight: 750; }
+h1 { font-size: clamp(2.65rem, 4.9vw, 4.65rem); font-weight: 400; }
+h2 { font-size: clamp(2.1rem, 4vw, 3.85rem); font-weight: 400; }
+h3 { font-size: clamp(1.45rem, 2vw, 1.9rem); font-weight: 400; }
 .kicker, .meta {
     font-size: .73rem;
     font-weight: 750;
@@ -403,6 +422,123 @@ h3 { font-size: clamp(1.45rem, 2vw, 1.9rem); font-weight: 750; }
 
 .card-grid, .story-grid, .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.about-hero .page-heading h1 { font-size: clamp(2.5rem, 4.25vw, 4rem); text-wrap: balance; }
+.about-photo { min-width: 0; }
+.about-photo .image-frame { aspect-ratio: 1.19; }
+.about-hero .actions { align-items: baseline; gap: 12px 20px; }
+.about-purpose, .about-priorities, .about-approach-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(24px, 5vw, 74px);
+}
+.about-purpose {
+    padding: clamp(25px, 5vw, 66px);
+    background: var(--soft);
+    border-radius: var(--radius);
+}
+.about-vision blockquote {
+    max-width: 17ch;
+    margin: 12px 0 0;
+    font: 400 clamp(1.85rem, 4vw, 3.55rem)/1.06 var(--display);
+    letter-spacing: -.035em;
+}
+.about-mission h2 { margin-bottom: 10px; }
+.about-priorities h2 { font-size: clamp(1.7rem, 2.9vw, 2.45rem); }
+.about-objectives { display: grid; gap: .75rem; margin: 16px 0 0; padding-left: 1.15rem; }
+.about-objectives li { padding-left: .2rem; }
+.about-objectives li::marker { color: var(--accent); }
+.about-themes { list-style: none; padding: 0; margin: 14px 0 0; }
+.about-themes li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.about-themes li:first-child { border-top: 1px solid var(--line); }
+.about-approach { padding-top: 0; }
+.about-approach .section-heading { margin-bottom: 20px; }
+.about-approach h3 { font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.about-strategy { display: grid; gap: 15px; margin: 12px 0 0; }
+.about-strategy dt { font-weight: 700; }
+.about-strategy dd { margin: 3px 0 0; color: var(--muted); }
+.about-goals, .about-team, .impact-summary { scroll-margin-top: 76px; }
+.about-goals { padding-top: 0; }
+.about-goals .lede, .impact-summary .lede { margin-top: 7px; }
+.about-goal-list, .impact-metrics { list-style: none; margin: 0; padding: 0; }
+.about-goal {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1.65fr);
+    align-items: start;
+    gap: 12px clamp(14px, 3vw, 36px);
+    padding: clamp(20px, 3vw, 32px) 0;
+    border-top: 1px solid var(--line);
+}
+.about-goal:last-child { border-bottom: 1px solid var(--line); }
+.about-goal h3 { margin-top: 5px; }
+.about-goal-copy p { color: var(--muted); }
+.about-goal-copy .text-link { margin-top: 4px; }
+.about-impact-link { margin-top: 16px; }
+.about-team { padding-top: 0; }
+.founder-profile {
+    display: grid;
+    grid-template-columns: minmax(140px, 245px) minmax(0, 1fr);
+    max-width: 790px;
+    gap: clamp(18px, 4vw, 40px);
+    align-items: center;
+    padding: clamp(14px, 3vw, 27px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+.founder-photo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    background: var(--soft);
+    border-radius: var(--radius);
+}
+.founder-photo > img { width: 100%; height: 100%; object-fit: cover; }
+.founder-photo .outline-icon { width: 64px; height: 64px; }
+.founder-copy h3 { font-size: clamp(1.35rem, 3vw, 2rem); }
+.founder-copy p { margin-top: .5em; }
+.founder-copy .section-label { margin: 0 0 5px; }
+.outline-icon {
+    display: inline-block;
+    width: 44px;
+    height: 44px;
+    color: var(--accent);
+    vertical-align: middle;
+}
+.impact-summary .section-heading { margin-bottom: clamp(16px, 3vw, 28px); }
+.impact-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.impact-metric {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: 6px;
+    min-width: 0;
+    padding: clamp(17px, 3vw, 29px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+.impact-metric h3 { margin-top: 4px; }
+.impact-metric p, .impact-note { color: var(--muted); }
+.impact-metric .impact-metric-value { color: var(--ink); font: 700 clamp(1.85rem, 4vw, 2.9rem)/1.05 var(--text); }
+.impact-note { margin-top: 10px; font-size: .86rem; }
+.impact-stories { padding-top: 0; }
+.impact-stories .card-body h3 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
+.impact-intro { padding-bottom: 0; }
+.footer-bottom a { text-underline-offset: .18em; }
+@media (max-width: 700px) {
+    .about-purpose, .about-priorities, .about-approach-grid, .impact-metrics { grid-template-columns: 1fr; }
+    .about-photo .image-frame { aspect-ratio: 1.42; }
+    .about-goal { grid-template-columns: 44px minmax(0, 1fr); }
+    .about-goal-copy { grid-column: 2; }
+    .founder-profile { grid-template-columns: minmax(0, 1fr); }
+    .founder-photo { aspect-ratio: 2 / 1; }
+    .impact-metric { grid-template-columns: 44px minmax(0, 1fr); column-gap: 13px; align-items: center; }
+    .impact-metric .outline-icon { grid-row: 1 / span 2; align-self: start; }
+    .impact-metric :is(h3, p) { grid-column: 2; }
+    .impact-metric h3 { margin-top: 0; }
+}
 .program-card {
     display: grid;
     grid-template-rows: auto 1fr;
